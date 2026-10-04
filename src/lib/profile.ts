@@ -67,15 +67,10 @@ export const achievements = [
 
 export const education = [
   {
-    school: "Graphic Era Hill University, Dehradun",
-    period: "2024 – 2028",
-    detail: "B.Tech in Computer Science and Engineering — CGPA 8.75/10",
-    extra: "Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks",
+    school: "Graphic Era Hill University, Dehradun" ,
+    period: "2024 – 2028" ,
+    detail: "B.Tech in Computer Science and Engineering , Grade : A" ,
+    extra: "Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks"
   },
-  {
-    school: "Fylfot Public School, Dehradun",
-    period: "2008 – 2023",
-    detail: "Class X (CBSE) 95% · Class XII (CBSE) 88.8%",
-    extra: "JEE Mains 2024 — 95 percentile",
-  },
+  
 ];
