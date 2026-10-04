@@ -8,8 +8,8 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
-import { Github, Linkedin, Mail, Terminal } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Github, Linkedin, Mail, Moon, Sun, Terminal } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -118,6 +118,11 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
       </head>
       <body>
         {children}
@@ -130,6 +135,35 @@ function RootShell({ children }: { children: ReactNode }) {
 const navLinkClass =
   "rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground";
 const navLinkActiveClass = "text-primary";
+
+function ThemeToggle() {
+  const [isDark, setIsDark] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggle = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      /* storage unavailable */
+    }
+  };
+
+  return (
+    <button
+      onClick={toggle}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+    >
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </button>
+  );
+}
 
 function Header() {
   return (
@@ -151,6 +185,7 @@ function Header() {
           <Link to="/contact" className={navLinkClass} activeProps={{ className: navLinkActiveClass }}>
             Contact
           </Link>
+          <ThemeToggle />
         </nav>
       </div>
     </header>
