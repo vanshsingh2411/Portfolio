@@ -12,4 +12,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Build the server for Netlify Functions instead of the Cloudflare default.
+  // (Lovable's own sandbox builds override this preset.)
+  nitro: { preset: "netlify" },
 });
