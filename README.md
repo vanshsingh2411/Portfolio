@@ -22,3 +22,14 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy to Cloudflare Workers
+
+Authenticate with Wrangler, then run the deployment script:
+
+```sh
+npx wrangler login
+npm run deploy
+```
+
+The Worker uses `src/server.ts` as its entry point and serves the TanStack Start application through the Cloudflare Vite plugin.
